@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Practice 3 — Password Verification</title>
+
+<style>
+body {
+    font-family: Arial;
+    background-color: #f2f2f2;
+}
+
+.container {
+    background: white;
+    width: 400px;
+    margin: 100px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #ccc;
+    text-align: center;
+}
+
+input {
+    width: 90%;
+    padding: 8px;
+    margin: 10px 0;
+}
+
+button {
+    padding: 8px 15px;
+    background: #004aad;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+</style>
+
+<script>
+function verifyPassword() {
+    var pass1 = document.getElementById("pwd1").value;
+    var pass2 = document.getElementById("pwd2").value;
+
+    if (pass1.length < 8) {
+        alert("Password must be at least 8 characters long");
+        return;
+    }
+
+    if (pass1 !== pass2) {
+        alert("Passwords do not match");
+        return;
+    }
+
+    alert("Passwords matched successfully");
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+<h2>Password Verification</h2>
+
+<input type="password" id="pwd1" placeholder="Enter Password"><br>
+<input type="password" id="pwd2" placeholder="Confirm Password"><br>
+
+<button type="button" onclick="verifyPassword()">Submit</button>
+
+</div>
+
+</body>
+</html>

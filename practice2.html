@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Practice 2 — CSS Font & Border Control</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    padding: 30px;
+}
+
+.container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 700px;
+    margin: auto;
+    box-shadow: 0 0 10px #ccc;
+}
+
+h1 {
+    color: #003366;
+}
+
+#textBox {
+    margin-top: 20px;
+    padding: 15px;
+    border: 3px solid black;
+    border-radius: 8px;
+}
+
+.controls {
+    margin-top: 20px;
+    background: #eef3ff;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+label {
+    display: inline-block;
+    width: 160px;
+    margin-top: 8px;
+}
+
+input {
+    margin: 5px;
+}
+button {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #004aad;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover {
+    background: #002f6c;
+}
+</style>
+
+<script>
+function applyStyle() {
+
+    // Text color RGB
+    let tr = document.getElementById("tr").value;
+    let tg = document.getElementById("tg").value;
+    let tb = document.getElementById("tb").value;
+
+    // Border color RGB
+    let br = document.getElementById("br").value;
+    let bg = document.getElementById("bg").value;
+    let bb = document.getElementById("bb").value;
+
+    // Border width
+    let bw = document.getElementById("bw").value;
+
+    let textBox = document.getElementById("textBox");
+
+    textBox.style.color = "rgb(" + tr + "," + tg + "," + tb + ")";
+    textBox.style.borderColor = "rgb(" + br + "," + bg + "," + bb + ")";
+    textBox.style.borderWidth = bw + "px";
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+<h1>Practice 2 — CSS Font & Border Control</h1>
+
+<div id="textBox">
+<p>
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
+Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+</p>
+</div>
+
+<div class="controls">
+<h3>Text Color (RGB)</h3>
+<label>Red:</label><input type="number" id="tr" min="0" max="255"><br>
+<label>Green:</label><input type="number" id="tg" min="0" max="255"><br>
+<label>Blue:</label><input type="number" id="tb" min="0" max="255"><br>
+
+<h3>Border Color (RGB)</h3>
+<label>Red:</label><input type="number" id="br" min="0" max="255"><br>
+<label>Green:</label><input type="number" id="bg" min="0" max="255"><br>
+<label>Blue:</label><input type="number" id="bb" min="0" max="255"><br>
+
+<h3>Border Width</h3>
+<label>Width (px):</label><input type="number" id="bw" min="1" max="20"><br>
+
+<button onclick="applyStyle()">Apply Style</button>
+</div>
+
+</div>
+
+</body>
+</html>
